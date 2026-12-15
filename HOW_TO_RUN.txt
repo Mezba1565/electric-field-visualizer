@@ -1,0 +1,21 @@
+HOW TO RUN - Electric Field & Equipotential Lab (PHY-103)
+=========================================================
+
+Nothing to install.
+
+1. Open this folder.
+2. Double-click index.html. It opens in your browser (Chrome, Edge or Firefox).
+3. Play:
+   - Click on empty space            -> add a +1 nC charge
+   - Shift + Click                    -> add a -1 nC charge
+   - Drag a charge                    -> move it
+   - Mouse wheel on a charge          -> make it stronger / weaker / change sign
+   - Double-click a charge            -> delete it
+   - Press T                          -> launch a test charge from the mouse
+   - Presets on the left              -> dipole, capacitor plates, etc.
+   - Tick boxes                       -> show/hide field lines, equipotentials,
+                                         heat-map, vector grid
+4. Move the mouse over the field to read E and V in the Probe panel.
+
+If the page is blank, make sure index.html, style.css, physics.js and app.js are
+all in the same folder.

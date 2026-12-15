@@ -1,0 +1,44 @@
+HOW I BUILT IT - Electric Field & Equipotential Lab (PHY-103)
+=============================================================
+
+1. Idea
+   The Physics-II lab experiment "mapping equipotential lines" is slow on paper and
+   only works for one setup. I made an interactive version where any number of
+   charges can be placed and moved, and the field updates instantly.
+
+2. Physics core (physics.js) - kept separate from drawing
+   - fieldAt(): for every charge, E = k*q/r^2 in the direction from the charge to the
+     point. The x and y parts are added together (superposition).
+   - potentialAt(): V = k*q/r for every charge, added as plain numbers.
+   - Units: charges in nanocoulomb, 1 pixel = 1 cm, so the probe shows real N/C and V.
+
+3. Field lines
+   Start a few pixels around each positive charge (12 lines per nC), then repeatedly
+   step along the direction of E. A simple step drifts, so I used 4th-order
+   Runge-Kutta (RK4): sample the direction 4 times per step and average.
+   A line stops when it reaches a negative charge or leaves the screen.
+
+4. Equipotential lines (marching squares)
+   - Compute V on a grid every 8 pixels.
+   - For each grid square, check which corners are above/below a chosen voltage
+     (+-10, 20, 40 ... 1280 V). Where the sign changes along an edge, find the exact
+     crossing point with linear interpolation and draw a line segment between them.
+
+5. Drawing (app.js)
+   HTML5 canvas, scaled for high-DPI screens. Expensive parts (grid + lines) are
+   cached and rebuilt only when charges change. The order is: heat-map, contours,
+   field lines, vectors, test charges, charges on top.
+
+6. Interaction
+   Mouse down on a charge = start drag; a short click on empty space adds a charge;
+   wheel changes the value (skipping 0); double-click deletes; T launches a test
+   charge. The probe panel updates on every mouse move.
+
+7. Test charges
+   Each frame: a = (q/m) * E (scaled), v += a, x += v, with a speed limit so it stays
+   visible. It stops when it reaches a negative charge or leaves the screen.
+
+8. Checking
+   Equipotential lines meet field lines at right angles, the dipole looks like the
+   textbook picture, and between parallel plates the field is almost uniform - all
+   good signs the maths is right. Tested in Chrome with no console errors.

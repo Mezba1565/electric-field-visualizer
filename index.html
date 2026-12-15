@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Field &amp; Equipotential Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Electric Field &amp; Equipotential Lab</h1>
+  <span>PHY-103 Physics-II Lab &middot; interactive simulation</span>
+</header>
+<div class="layout">
+  <aside>
+    <section>
+      <h3>Add charges</h3>
+      <p class="hint"><b>Click</b> empty space: +1 nC &nbsp; <b>Shift+Click</b>: &minus;1 nC<br>
+        <b>Drag</b> to move &nbsp; <b>Scroll</b> on a charge: change value<br>
+        <b>Double-click</b> a charge: delete</p>
+    </section>
+    <section>
+      <h3>Presets</h3>
+      <div class="grid2">
+        <button data-preset="dipole">Dipole</button>
+        <button data-preset="like">Two + charges</button>
+        <button data-preset="quad">Quadrupole</button>
+        <button data-preset="plates">Parallel plates</button>
+        <button data-preset="single">Point charge</button>
+        <button data-preset="clear">Clear all</button>
+      </div>
+    </section>
+    <section>
+      <h3>Show</h3>
+      <label><input type="checkbox" id="showLines" checked> Field lines</label>
+      <label><input type="checkbox" id="showEquip" checked> Equipotential lines</label>
+      <label><input type="checkbox" id="showHeat"> Potential heat-map</label>
+      <label><input type="checkbox" id="showVectors"> Field vectors (grid)</label>
+    </section>
+    <section>
+      <h3>Test charge</h3>
+      <p class="hint">Launch a small positive test charge from the mouse position (press <b>T</b>) and watch it follow F = qE.</p>
+      <button id="clearTraces">Clear test charges</button>
+    </section>
+    <section>
+      <h3>Probe (mouse)</h3>
+      <table class="probe">
+        <tr><td>Position</td><td id="pPos">-</td></tr>
+        <tr><td>|E|</td><td id="pE">-</td></tr>
+        <tr><td>Direction</td><td id="pDir">-</td></tr>
+        <tr><td>V</td><td id="pV">-</td></tr>
+      </table>
+      <p class="hint">Scale: 1 px = 1 cm. k = 8.99&times;10<sup>9</sup> N&middot;m&sup2;/C&sup2;</p>
+    </section>
+  </aside>
+  <main>
+    <canvas id="canvas"></canvas>
+    <div id="legend">Red = positive &middot; Blue = negative &middot; white lines = E field &middot; dashed = equal V</div>
+  </main>
+</div>
+<script src="physics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
